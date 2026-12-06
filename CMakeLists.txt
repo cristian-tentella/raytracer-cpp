@@ -5,7 +5,12 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(raytracer src/main.cpp)
+add_executable(raytracer src/main.cpp "src/stb_impl.cpp")
+
+add_library(stb INTERFACE)
+target_include_directories(stb SYSTEM INTERFACE ${CMAKE_SOURCE_DIR}/third_party)
+
+target_link_libraries(raytracer PRIVATE stb)
 
 target_compile_options(raytracer PRIVATE /W4 /permissive-
   $<$<CONFIG:RelWithDebInfo>:/fsanitize=address>)
