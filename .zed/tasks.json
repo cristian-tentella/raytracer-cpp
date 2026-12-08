@@ -1,0 +1,32 @@
+[
+  {
+    "label": "configure (debug)",
+    "command": "pwsh",
+    "args": ["-NoProfile", "-File", "tools/build.ps1", "-Preset", "debug", "-Configure"],
+    "save": "all"
+  },
+  {
+    "label": "build (debug)",
+    "command": "pwsh",
+    "args": ["-NoProfile", "-File", "tools/build.ps1", "-Preset", "debug"],
+    "save": "all"
+  },
+  {
+    "label": "run (debug)",
+    "command": "pwsh",
+    "args": ["-NoProfile", "-File", "tools/build.ps1", "-Preset", "debug", "-Run"],
+    "save": "all"
+  },
+  {
+    "label": "run (release)",
+    "command": "pwsh",
+    "args": ["-NoProfile", "-File", "tools/build.ps1", "-Preset", "release", "-Run"],
+    "save": "all"
+  },
+  {
+    "label": "run (asan)",
+    "command": "pwsh",
+    "args": ["-NoProfile", "-File", "tools/build.ps1", "-Preset", "asan", "-Run"],
+    "save": "all"
+  }
+]

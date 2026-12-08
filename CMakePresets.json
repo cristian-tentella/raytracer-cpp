@@ -7,7 +7,10 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
       "architecture": { "value": "x64", "strategy": "external" },
-      "cacheVariables": { "CMAKE_CXX_COMPILER": "cl.exe" }
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
     },
     { "name": "debug", "inherits": "base",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },

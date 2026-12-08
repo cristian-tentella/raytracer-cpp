@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(raytracer src/main.cpp "src/stb_impl.cpp"  "src/vec3.h"  "src/color.h")
+add_executable(raytracer src/main.cpp "src/stb_impl.cpp"  "src/vec3.h"  "src/color.h" "src/ray.h")
 
 add_library(stb INTERFACE)
 target_include_directories(stb SYSTEM INTERFACE ${CMAKE_SOURCE_DIR}/third_party)
