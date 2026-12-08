@@ -68,6 +68,8 @@ struct vec3 {
 	}
 };
 
+using point3 = vec3;
+
 constexpr vec3 operator+(vec3 lhs, const vec3& rhs) noexcept {
 	lhs += rhs;
 	return lhs;

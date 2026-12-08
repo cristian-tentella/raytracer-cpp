@@ -1,0 +1,16 @@
+#ifndef COLOR_H
+#define COLOR_H
+
+#include <cstdint>
+#include <span>
+#include "vec3.h"
+
+using color = vec3;
+
+void write_color(std::span<std::uint8_t, 3> out, const color& pixel_color) {
+  out[0] = static_cast<std::uint8_t>(255.99 * pixel_color.x());
+  out[1] = static_cast<std::uint8_t>(255.99 * pixel_color.y());
+  out[2] = static_cast<std::uint8_t>(255.99 * pixel_color.z());
+}
+
+#endif

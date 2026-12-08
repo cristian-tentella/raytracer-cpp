@@ -2,6 +2,7 @@
 #include <vector>
 #include <iostream>
 #include <stb/stb_image_write.h>
+#include "color.h"
 
 int main() {
 	constexpr int image_width = 256;
@@ -13,9 +14,10 @@ int main() {
 	for (int h = 0; h < image_height; ++h) {
 		for (int w = 0; w < image_width; ++w) {
 			const int i = (h * image_width + w) * image_components;
-			pixels[i + 0] = 128;
-			pixels[i + 1] = 128;
-			pixels[i + 2] = 128;
+            color pixel_color{0.5, 0.5, 0.5};
+            write_color(
+                std::span<std::uint8_t, 3>{pixels.data() + i, 3},
+                pixel_color);
 		}
 	}
 
