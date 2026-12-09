@@ -2,22 +2,32 @@
 #include "ray.h"
 #include "vec3.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <optional>
 #include <stb/stb_image_write.h>
 #include <vector>
 
-bool hit_sphere(const point3 &center, double radius, const ray &r) {
+std::optional<double> hit_sphere(const point3 &center, double radius,
+                                 const ray &r) {
   vec3 oc = center - r.origin;
-  auto a = dot(r.direction, r.direction);
-  auto b = -2.0 * dot(r.direction, oc);
-  auto c = dot(oc, oc) - radius * radius;
-  auto discriminant = b * b - 4 * a * c;
-  return (discriminant >= 0);
+  auto a = r.direction.length_squared();
+  auto h = dot(r.direction, oc);
+  auto c = oc.length_squared() - radius * radius;
+  auto discriminant = h * h - a * c;
+
+  if (discriminant < 0) {
+    return std::nullopt;
+  }
+
+  return (h - std::sqrt(discriminant)) / a;
 }
 
 color ray_color(const ray &r) {
-  if (hit_sphere(point3{0, 0, -1}, 0.5, r)) {
-    return color{1, 0, 0};
+  const point3 center = point3{0, 0, -1};
+  if (const auto t = hit_sphere(center, 0.5, r); t && *t > 0.0) {
+    vec3 N = unit_vector(r.at(*t) - center);
+    return 0.5 * color{N.x() + 1, N.y() + 1, N.z() + 1};
   }
 
   vec3 unit_direction = unit_vector(r.direction);
