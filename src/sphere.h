@@ -37,8 +37,11 @@ public:
       }
     }
 
-    const point3 p = r.at(root);
-    return hit_record{.p = p, .normal = (p - center) / radius, .t = root};
+    hit_record rec{.p = r.at(root), .t = root};
+    const vec3 outward_normal = (rec.p - center) / radius;
+    rec.set_face_normal(r, outward_normal);
+
+    return rec;
   }
 
 private:
