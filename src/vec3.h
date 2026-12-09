@@ -13,6 +13,8 @@ struct vec3 {
   constexpr double y() const noexcept { return components[1]; }
   constexpr double z() const noexcept { return components[2]; }
 
+  constexpr bool operator==(const vec3&) const = default;
+
   constexpr double operator[](std::size_t i) const {
     assert(i < 3);
     return components[i];
@@ -55,9 +57,9 @@ struct vec3 {
     return *this;
   }
 
-  double length() const noexcept { return std::sqrt(length_squared()); }
+  [[nodiscard]] double length() const noexcept { return std::sqrt(length_squared()); }
 
-  constexpr double length_squared() const noexcept {
+  [[nodiscard]] constexpr double length_squared() const noexcept {
     return components[0] * components[0] + components[1] * components[1] +
            components[2] * components[2];
   }
@@ -89,16 +91,16 @@ constexpr vec3 operator/(vec3 lhs, const double rhs) noexcept {
   return lhs;
 }
 
-constexpr double dot(const vec3 &u, const vec3 &v) noexcept {
+[[nodiscard]] constexpr double dot(const vec3 &u, const vec3 &v) noexcept {
   return u.x() * v.x() + u.y() * v.y() + u.z() * v.z();
 }
 
-constexpr vec3 cross(const vec3 &u, const vec3 &v) noexcept {
+[[nodiscard]] constexpr vec3 cross(const vec3 &u, const vec3 &v) noexcept {
   return vec3{u.y() * v.z() - u.z() * v.y(), u.z() * v.x() - u.x() * v.z(),
               u.x() * v.y() - u.y() * v.x()};
 }
 
-inline vec3 unit_vector(const vec3 &v) noexcept {
+[[nodiscard]] inline vec3 unit_vector(const vec3 &v) noexcept {
   assert(v.length_squared() > 0);
   return v / v.length();
 }

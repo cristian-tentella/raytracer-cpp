@@ -4,17 +4,20 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <optional>
+#include <print>
 #include <stb/stb_image_write.h>
 #include <vector>
 
-std::optional<double> hit_sphere(const point3 &center, double radius,
-                                 const ray &r) {
-  vec3 oc = center - r.origin;
-  auto a = r.direction.length_squared();
-  auto h = dot(r.direction, oc);
-  auto c = oc.length_squared() - radius * radius;
-  auto discriminant = h * h - a * c;
+[[nodiscard]] std::optional<double> hit_sphere(const point3 &center, double radius,
+                                 const ray &r) noexcept {
+  const vec3 oc = center - r.origin;
+  const auto a = r.direction.length_squared();
+  const auto h = dot(r.direction, oc);
+  const auto c = oc.length_squared() - radius * radius;
+  const auto discriminant = h * h - a * c;
 
   if (discriminant < 0) {
     return std::nullopt;
@@ -23,8 +26,8 @@ std::optional<double> hit_sphere(const point3 &center, double radius,
   return (h - std::sqrt(discriminant)) / a;
 }
 
-color ray_color(const ray &r) {
-  const point3 center = point3{0, 0, -1};
+[[nodiscard]] color ray_color(const ray &r) {
+  const point3 center{0, 0, -1};
   if (const auto t = hit_sphere(center, 0.5, r); t && *t > 0.0) {
     vec3 N = unit_vector(r.at(*t) - center);
     return 0.5 * color{N.x() + 1, N.y() + 1, N.z() + 1};
@@ -81,6 +84,7 @@ int main() {
 
   if (!stbi_write_png("out.png", image_width, image_height, image_components,
                       pixels.data(), image_width * image_components)) {
-    return 1;
+    std::println(stderr, "error: could not write out.png");
+    return EXIT_FAILURE;
   }
 }
