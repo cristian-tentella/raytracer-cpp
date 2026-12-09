@@ -12,8 +12,8 @@ class sphere final : public hittable {
 public:
   sphere(const point3 &c, double r) : center{c}, radius{std::max(0.0, r)} {}
 
-  [[nodiscard]] std::optional<hit_record> hit(const ray &r, double ray_tmin,
-                                              double ray_tmax) const override {
+  [[nodiscard]] std::optional<hit_record> hit(const ray &r,
+                                              interval ray_t) const override {
     const vec3 oc = center - r.origin;
     const auto a = r.direction.length_squared();
     const auto h = dot(r.direction, oc);
@@ -25,14 +25,11 @@ public:
     }
 
     const auto sqrtd = std::sqrt(discriminant);
-    const auto in_range = [&](double t) {
-      return ray_tmin < t && t < ray_tmax;
-    };
 
     auto root = (h - sqrtd) / a;
-    if (!in_range(root)) {
+    if (!ray_t.surrounds(root)) {
       root = (h + sqrtd) / a;
-      if (!in_range(root)) {
+      if (!ray_t.surrounds(root)) {
         return std::nullopt;
       }
     }

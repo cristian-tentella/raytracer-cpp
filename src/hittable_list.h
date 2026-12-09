@@ -21,13 +21,13 @@ struct hittable_list final : public hittable {
     objects.push_back(std::move(object));
   }
 
-  [[nodiscard]] std::optional<hit_record> hit(const ray &r, double ray_tmin,
-                                              double ray_tmax) const override {
+  [[nodiscard]] std::optional<hit_record> hit(const ray &r,
+                                              interval ray_t) const override {
     std::optional<hit_record> closest{};
-    auto closest_so_far = ray_tmax;
+    auto closest_so_far = ray_t.max;
 
     for (const auto &object : objects) {
-      if (auto rec = object->hit(r, ray_tmin, closest_so_far)) {
+      if (auto rec = object->hit(r, interval{ray_t.min, closest_so_far})) {
         closest_so_far = rec->t;
         closest = rec;
       }

@@ -6,7 +6,7 @@
 
 // Constants
 
-const double infinity = std::numeric_limits<double>::infinity();
+inline constexpr double infinity = std::numeric_limits<double>::infinity();
 
 // Utility Functions
 
