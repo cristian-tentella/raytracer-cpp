@@ -1,36 +1,22 @@
 #include "color.h"
+#include "hittable.h"
+#include "hittable_list.h"
 #include "ray.h"
+#include "sphere.h"
+#include "utility.h"
 #include "vec3.h"
 #include <algorithm>
-#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <optional>
+#include <memory>
 #include <print>
 #include <stb/stb_image_write.h>
 #include <vector>
 
-[[nodiscard]] std::optional<double> hit_sphere(const point3 &center, double radius,
-                                 const ray &r) noexcept {
-  const vec3 oc = center - r.origin;
-  const auto a = r.direction.length_squared();
-  const auto h = dot(r.direction, oc);
-  const auto c = oc.length_squared() - radius * radius;
-  const auto discriminant = h * h - a * c;
-
-  if (discriminant < 0) {
-    return std::nullopt;
-  }
-
-  return (h - std::sqrt(discriminant)) / a;
-}
-
-[[nodiscard]] color ray_color(const ray &r) {
-  const point3 center{0, 0, -1};
-  if (const auto t = hit_sphere(center, 0.5, r); t && *t > 0.0) {
-    vec3 N = unit_vector(r.at(*t) - center);
-    return 0.5 * color{N.x() + 1, N.y() + 1, N.z() + 1};
+[[nodiscard]] color ray_color(const ray &r, const hittable &world) {
+  if (const auto rec = world.hit(r, 0, infinity)) {
+    return 0.5 * (rec->normal + color{1, 1, 1});
   }
 
   vec3 unit_direction = unit_vector(r.direction);
@@ -44,6 +30,10 @@ int main() {
 
   constexpr int image_height =
       std::max(1, static_cast<int>(image_width / aspect_ratio));
+
+  hittable_list world;
+  world.add(std::make_unique<sphere>(point3{0, 0, -1}, 0.5));
+  world.add(std::make_unique<sphere>(point3{0, -100.5, -1}, 100));
 
   constexpr auto focal_length = 1.0;
   constexpr auto viewport_height = 2.0;
@@ -77,7 +67,7 @@ int main() {
       auto ray_direction = pixel_center - camera_center;
       ray r{camera_center, ray_direction};
 
-      color pixel_color = ray_color(r);
+      color pixel_color = ray_color(r, world);
       write_color(std::span{pixels}.subspan(i).first<3>(), pixel_color);
     }
   }
