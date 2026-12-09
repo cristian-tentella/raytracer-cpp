@@ -98,4 +98,9 @@ constexpr vec3 cross(const vec3 &u, const vec3 &v) noexcept {
               u.x() * v.y() - u.y() * v.x()};
 }
 
+inline vec3 unit_vector(const vec3 &v) noexcept {
+  assert(v.length_squared() > 0);
+  return v / v.length();
+}
+
 #endif
