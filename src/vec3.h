@@ -1,6 +1,7 @@
 #ifndef VEC3_H
 #define VEC3_H
 
+#include "utility.h"
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -63,6 +64,15 @@ struct vec3 {
     return components[0] * components[0] + components[1] * components[1] +
            components[2] * components[2];
   }
+
+  [[nodiscard]] static vec3 random() {
+    return vec3{random_double(), random_double(), random_double()};
+  }
+
+  [[nodiscard]] static vec3 random(double min, double max) {
+    return vec3{random_double(min, max), random_double(min, max),
+                random_double(min, max)};
+  }
 };
 
 using point3 = vec3;
@@ -103,6 +113,25 @@ constexpr vec3 operator/(vec3 lhs, const double rhs) noexcept {
 [[nodiscard]] inline vec3 unit_vector(const vec3 &v) noexcept {
   assert(v.length_squared() > 0);
   return v / v.length();
+}
+
+[[nodiscard]] inline vec3 random_unit_vector() {
+  while (true) {
+    auto v = vec3::random(-1, 1);
+    auto length_squared = v.length_squared();
+
+    if (1e-160 < length_squared && length_squared <= 1) {
+      return v / std::sqrt(length_squared);
+    }
+  }
+}
+
+[[nodiscard]] inline vec3 random_unit_vector_on_hemisphere(const vec3 &normal) {
+  vec3 on_unit_sphere = random_unit_vector();
+  if (dot(on_unit_sphere, normal) > 0.0) {
+    return on_unit_sphere;
+  }
+  return -on_unit_sphere;
 }
 
 #endif
