@@ -17,6 +17,7 @@ class camera {
 public:
   double aspect_ratio = 1.0;
   int image_width = 100;
+  int samples_per_pixel = 10;
 
   [[nodiscard]] bool render(const hittable &world, const char *filename) {
     initialize();
@@ -28,12 +29,13 @@ public:
       for (int w = 0; w < image_width; ++w) {
         const int i = (h * image_width + w) * image_components;
 
-        const auto pixel_center =
-            pixel00_loc + (w * pixel_delta_u) + (h * pixel_delta_v);
-        const ray r{center, pixel_center - center};
+        color pixel_color{};
+        for (int sample = 0; sample < samples_per_pixel; ++sample) {
+          pixel_color += ray_color(get_ray(w, h), world);
+        }
 
         write_color(std::span{pixels}.subspan(i).first<3>(),
-                    ray_color(r, world));
+                    pixel_samples_scale * pixel_color);
       }
     }
 
@@ -46,6 +48,7 @@ private:
   static constexpr int image_components = 3;
 
   int image_height{};
+  double pixel_samples_scale{};
   point3 center{};
   point3 pixel00_loc{};
   vec3 pixel_delta_u{};
@@ -53,6 +56,8 @@ private:
 
   void initialize() noexcept {
     image_height = std::max(1, static_cast<int>(image_width / aspect_ratio));
+
+    pixel_samples_scale = 1.0 / samples_per_pixel;
 
     center = point3{0, 0, 0};
 
@@ -70,6 +75,18 @@ private:
     const auto viewport_upper_left = center - vec3{0, 0, focal_length} -
                                      viewport_u / 2 - viewport_v / 2;
     pixel00_loc = viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
+  }
+
+  [[nodiscard]] ray get_ray(int w, int h) const {
+    const vec3 offset = sample_square();
+    const auto pixel_sample = pixel00_loc + ((w + offset.x()) * pixel_delta_u) +
+                              ((h + offset.y()) * pixel_delta_v);
+
+    return ray{center, pixel_sample - center};
+  }
+
+  [[nodiscard]] static vec3 sample_square() {
+    return vec3{random_double() - 0.5, random_double() - 0.5, 0};
   }
 
   [[nodiscard]] static color ray_color(const ray &r, const hittable &world) {

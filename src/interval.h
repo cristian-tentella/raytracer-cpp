@@ -2,6 +2,8 @@
 #define INTERVAL_H
 
 #include "utility.h"
+#include <algorithm>
+#include <cassert>
 
 struct interval {
   double min{+infinity};
@@ -12,8 +14,14 @@ struct interval {
   [[nodiscard]] constexpr bool contains(double x) const noexcept {
     return min <= x && x <= max;
   }
+
   [[nodiscard]] constexpr bool surrounds(double x) const noexcept {
     return min < x && x < max;
+  }
+
+  [[nodiscard]] constexpr double clamp(double x) const noexcept {
+    assert(min <= max);
+    return std::clamp(x, min, max);
   }
 
   [[nodiscard]] static constexpr interval empty() noexcept {
