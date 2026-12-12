@@ -10,9 +10,9 @@
 
 class sphere final : public hittable {
 public:
-  sphere(const point3 &c, double r) : center{c}, radius{std::max(0.0, r)} {}
+  sphere(const point3& c, double r) : center{c}, radius{std::max(0.0, r)} {}
 
-  [[nodiscard]] std::optional<hit_record> hit(const ray &r,
+  [[nodiscard]] std::optional<hit_record> hit(const ray& r,
                                               interval ray_t) const override {
     const vec3 oc = center - r.origin;
     const auto a = r.direction.length_squared();

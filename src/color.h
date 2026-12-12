@@ -18,7 +18,7 @@ inline double linear_to_gamma(double linear_component) {
 }
 
 inline void write_color(std::span<std::uint8_t, 3> out,
-                        const color &pixel_color) noexcept {
+                        const color& pixel_color) noexcept {
   const auto [r, g, b] = pixel_color.components;
 
   constexpr interval intensity{0.000, 0.999};

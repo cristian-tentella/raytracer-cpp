@@ -20,7 +20,7 @@ public:
   int samples_per_pixel = 10;
   int max_depth = 10;
 
-  [[nodiscard]] bool render(const hittable &world, const char *filename) {
+  [[nodiscard]] bool render(const hittable& world, const char* filename) {
     initialize();
 
     std::vector<std::uint8_t> pixels(image_width * image_height *
@@ -41,9 +41,8 @@ public:
       }
     }
 
-    return stbi_write_png(filename, image_width, image_height,
-                          image_components, pixels.data(),
-                          image_width * image_components) != 0;
+    return stbi_write_png(filename, image_width, image_height, image_components,
+                          pixels.data(), image_width * image_components) != 0;
   }
 
 private:
@@ -74,8 +73,8 @@ private:
     pixel_delta_u = viewport_u / image_width;
     pixel_delta_v = viewport_v / image_height;
 
-    const auto viewport_upper_left = center - vec3{0, 0, focal_length} -
-                                     viewport_u / 2 - viewport_v / 2;
+    const auto viewport_upper_left =
+        center - vec3{0, 0, focal_length} - viewport_u / 2 - viewport_v / 2;
     pixel00_loc = viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
   }
 
@@ -91,8 +90,8 @@ private:
     return vec3{random_double() - 0.5, random_double() - 0.5, 0};
   }
 
-  [[nodiscard]] static color ray_color(const ray &r, int depth,
-                                       const hittable &world) {
+  [[nodiscard]] static color ray_color(const ray& r, int depth,
+                                       const hittable& world) {
     if (depth <= 0) {
       return color{0.0, 0.0, 0.0};
     }
