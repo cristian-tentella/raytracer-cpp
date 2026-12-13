@@ -67,6 +67,12 @@ struct vec3 {
            components[2] * components[2];
   }
 
+  [[nodiscard]] constexpr bool near_zero() const {
+    auto s = 1e-8;
+    return (std::fabs(components[0]) < s) && (std::fabs(components[1]) < s) &&
+           (std::fabs(components[2]) < s);
+  }
+
   [[nodiscard]] static vec3 random() {
     return vec3{random_double(), random_double(), random_double()};
   }
@@ -96,6 +102,14 @@ constexpr vec3 operator*(vec3 lhs, const double rhs) noexcept {
 
 constexpr vec3 operator*(double lhs, const vec3& rhs) noexcept {
   return rhs * lhs;
+}
+
+constexpr vec3 operator*(const vec3& u, const vec3& v) noexcept {
+  return vec3{
+      u.components[0] * v.components[0],
+      u.components[1] * v.components[1],
+      u.components[2] * v.components[2],
+  };
 }
 
 constexpr vec3 operator/(vec3 lhs, const double rhs) noexcept {
@@ -134,6 +148,10 @@ constexpr vec3 operator/(vec3 lhs, const double rhs) noexcept {
     return on_unit_sphere;
   }
   return -on_unit_sphere;
+}
+
+[[nodiscard]] inline vec3 reflect(const vec3& v, const vec3& n) {
+  return v - 2 * dot(v, n) * n;
 }
 
 #endif

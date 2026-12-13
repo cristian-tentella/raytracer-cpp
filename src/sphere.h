@@ -6,11 +6,14 @@
 #include "vec3.h"
 #include <algorithm>
 #include <cmath>
+#include <memory>
 #include <optional>
+#include <utility>
 
 class sphere final : public hittable {
 public:
-  sphere(const point3& c, double r) : center{c}, radius{std::max(0.0, r)} {}
+  sphere(const point3& c, double r, std::shared_ptr<material> mat)
+      : center{c}, radius{std::max(0.0, r)}, mat{std::move(mat)} {}
 
   [[nodiscard]] std::optional<hit_record> hit(const ray& r,
                                               interval ray_t) const override {
@@ -34,7 +37,7 @@ public:
       }
     }
 
-    hit_record rec{.p = r.at(root), .t = root};
+    hit_record rec{.p = r.at(root), .mat = mat, .t = root};
     const vec3 outward_normal = (rec.p - center) / radius;
     rec.set_face_normal(r, outward_normal);
 
@@ -44,6 +47,7 @@ public:
 private:
   point3 center;
   double radius;
+  std::shared_ptr<material> mat;
 };
 
 #endif

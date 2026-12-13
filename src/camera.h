@@ -4,6 +4,7 @@
 #include "color.h"
 #include "hittable.h"
 #include "interval.h"
+#include "material.h"
 #include "ray.h"
 #include "utility.h"
 #include "vec3.h"
@@ -97,8 +98,12 @@ private:
     }
 
     if (const auto rec = world.hit(r, interval{0.001, infinity})) {
-      vec3 direction = rec->normal + random_unit_vector();
-      return 0.5 * ray_color(ray{rec->p, direction}, depth - 1, world);
+      if (const auto scatter_record = rec->mat->scatter(r, *rec)) {
+        return scatter_record->attenuation *
+               ray_color(scatter_record->scattered, depth - 1, world);
+      }
+
+      return color{0.0, 0.0, 0.0};
     }
 
     const vec3 unit_direction = unit_vector(r.direction);
