@@ -4,7 +4,6 @@
 #include "interval.h"
 #include "ray.h"
 #include "vec3.h"
-#include <memory>
 #include <optional>
 
 class material;
@@ -12,7 +11,7 @@ class material;
 struct hit_record {
   point3 p{};
   vec3 normal{};
-  std::shared_ptr<material> mat{};
+  const material* mat{};
   double t{};
   bool front_face{};
 

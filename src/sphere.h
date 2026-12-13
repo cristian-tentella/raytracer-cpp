@@ -37,7 +37,7 @@ public:
       }
     }
 
-    hit_record rec{.p = r.at(root), .mat = mat, .t = root};
+    hit_record rec{.p = r.at(root), .mat = mat.get(), .t = root};
     const vec3 outward_normal = (rec.p - center) / radius;
     rec.set_face_normal(r, outward_normal);
 
@@ -47,7 +47,7 @@ public:
 private:
   point3 center;
   double radius;
-  std::shared_ptr<material> mat;
+  std::shared_ptr<const material> mat;
 };
 
 #endif
