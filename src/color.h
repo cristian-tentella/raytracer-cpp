@@ -9,7 +9,7 @@
 
 using color = vec3;
 
-inline double linear_to_gamma(double linear_component) {
+[[nodiscard]] inline double linear_to_gamma(double linear_component) noexcept {
   if (linear_component > 0) {
     return std::sqrt(linear_component);
   }

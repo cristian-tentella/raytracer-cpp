@@ -67,8 +67,8 @@ struct vec3 {
            components[2] * components[2];
   }
 
-  [[nodiscard]] constexpr bool near_zero() const {
-    auto s = 1e-8;
+  [[nodiscard]] constexpr bool near_zero() const noexcept {
+    constexpr double s = 1e-8;
     return (std::fabs(components[0]) < s) && (std::fabs(components[1]) < s) &&
            (std::fabs(components[2]) < s);
   }
@@ -142,15 +142,8 @@ constexpr vec3 operator/(vec3 lhs, const double rhs) noexcept {
   }
 }
 
-[[nodiscard]] inline vec3 random_unit_vector_on_hemisphere(const vec3& normal) {
-  vec3 on_unit_sphere = random_unit_vector();
-  if (dot(on_unit_sphere, normal) > 0.0) {
-    return on_unit_sphere;
-  }
-  return -on_unit_sphere;
-}
-
-[[nodiscard]] inline vec3 reflect(const vec3& v, const vec3& n) {
+[[nodiscard]] constexpr inline vec3 reflect(const vec3& v,
+                                            const vec3& n) noexcept {
   return v - 2 * dot(v, n) * n;
 }
 
